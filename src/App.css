@@ -1,0 +1,41 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stars::before {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 100px 100px white, 200px 150px white, 300px 200px white,
+    400px 250px white, 500px 100px white, 50px 300px white, 150px 350px white,
+    250px 400px white, 350px 300px white, 450px 350px white, 550px 250px white,
+    600px 150px white, 700px 200px white, 800px 250px white, 900px 100px white;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.app > * {
+  position: relative;
+  z-index: 1;
+}

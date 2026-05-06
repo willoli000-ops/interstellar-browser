@@ -1,0 +1,122 @@
+.start-page {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stars-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, white, rgba(255, 255, 255, 0.2)),
+    radial-gradient(2px 2px at 60% 70%, white, rgba(255, 255, 255, 0.1)),
+    radial-gradient(1px 1px at 50% 50%, white, rgba(255, 255, 255, 0.3)),
+    radial-gradient(1px 1px at 80% 10%, white, rgba(255, 255, 255, 0.2)),
+    radial-gradient(2px 2px at 90% 60%, white, rgba(255, 255, 255, 0.3));
+  background-repeat: repeat;
+  background-size: 200% 200%;
+  animation: stars-move 20s linear infinite;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+@keyframes stars-move {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 200%; }
+}
+
+.start-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 800px;
+}
+
+.browser-title {
+  font-size: 48px;
+  color: #00d9ff;
+  margin-bottom: 8px;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(0, 217, 255, 0.5); }
+  50% { text-shadow: 0 0 40px rgba(0, 217, 255, 0.8); }
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #a0aeff;
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.shortcut-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(26, 47, 74, 0.6) 0%, rgba(36, 61, 90, 0.6) 100%);
+  border: 1px solid rgba(100, 200, 255, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #a0aeff;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 150, 255, 0.1);
+}
+
+.shortcut-card:hover {
+  transform: translateY(-8px);
+  background: linear-gradient(135deg, rgba(26, 47, 74, 0.9) 0%, rgba(36, 61, 90, 0.9) 100%);
+  border-color: #00d9ff;
+  box-shadow: 0 8px 25px rgba(0, 217, 255, 0.3);
+  color: #00d9ff;
+}
+
+.shortcut-icon {
+  font-size: 32px;
+  transition: all 0.3s ease;
+}
+
+.shortcut-card:hover .shortcut-icon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.shortcut-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cosmic-info {
+  margin-top: 40px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(0, 153, 204, 0.1) 100%);
+  border: 1px solid rgba(100, 200, 255, 0.2);
+  border-radius: 12px;
+  color: #a0aeff;
+  font-size: 14px;
+  line-height: 1.8;
+  backdrop-filter: blur(10px);
+}
+
+.cosmic-info p {
+  margin: 4px 0;
+}
